@@ -1,4 +1,4 @@
-# n8n Supabase Data Analyst Agent
+# n8n Data Analyst Agent
 
 ![Canvas](screenshots/canvas-main.png)
 
