@@ -1,8 +1,12 @@
 # n8n Supabase Data Analyst Agent
 
+![Canvas](screenshots/canvas-main.png)
+
 A production-ready [n8n](https://n8n.io) workflow template that turns any [Supabase](https://supabase.com) / Postgres database into a **natural-language analytics chatbot**. Users ask questions in plain English — the agent writes SQL, runs it safely, and returns answers with charts.
 
 Built as a Tools Agent using LangChain, OpenRouter (Claude Sonnet 4.6 by default), QuickChart for visualizations, and Postgres Chat Memory for persistent conversations.
+
+![n8n](https://img.shields.io/badge/n8n-template-EA4B71?logo=n8n) ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase) ![LangChain](https://img.shields.io/badge/LangChain-Tools%20Agent-121212) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ---
 
