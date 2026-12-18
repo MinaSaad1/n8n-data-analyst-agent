@@ -23,10 +23,10 @@ Assume any of these is possible:
 
 After the Chat Trigger, add a **Set** node that extracts `user_id` and `tenant_id` from `$json.metadata`. Then:
 
-1. Inject into the agent's system prompt: *"You are operating on behalf of user_id=X. The database enforces this, attempts to query other users' data will return zero rows."*
+1. Inject into the agent's system prompt: *"You are operating on behalf of user_id=X. The database enforces this. Attempts to query other users' data will return zero rows."*
 2. Change the memory `sessionKey` from `{{ $json.sessionId }}` to `={{ $json.metadata.tenant_id }}:{{ $json.metadata.user_id }}:{{ $json.sessionId }}` so memory can't leak across users.
 
-**Caveat:** the agent leaks its system prompt if asked. The prompt-level identity is informational, real enforcement is Layer 3.
+**Caveat:** the agent leaks its system prompt if asked. The prompt-level identity is informational. Real enforcement is Layer 3.
 
 ### Layer 3: Supabase RLS + per-request JWT (the only real boundary)
 
@@ -46,7 +46,7 @@ SET LOCAL request.jwt.claims = '{{ $json.jwt_claims_json }}';
 {{ $json.query }}
 ```
 
-The agent physically cannot see rows that don't belong to the current user, Postgres filters them before n8n receives anything. This is how Supabase's PostgREST works; you're replicating it for SQL.
+The agent physically cannot see rows that don't belong to the current user. Postgres filters them before n8n receives anything. This is how Supabase's PostgREST works; you're replicating it for SQL.
 
 ### Layer 4: Lock down the readonly role
 
@@ -144,13 +144,13 @@ Or simpler: drop sessions inactive for 30 days.
 
 1. **Layer 3 (RLS + JWT pass-through)**: without this, nothing else matters.
 2. **Layer 1 (authenticate the chat URL)**: close the open door.
-3. **Layer 4 (readonly role + timeouts + revokes)**, already half-done in `sql/01-setup.sql`; add the timeouts and revokes.
-4. **Layer 6 + 7 (regex guard + audit)**, cheap, catch obvious abuse.
+3. **Layer 4 (readonly role + timeouts + revokes)**: already half-done in `sql/01-setup.sql`; add the timeouts and revokes.
+4. **Layer 6 + 7 (regex guard + audit)**: cheap, catch obvious abuse.
 5. Layers 5, 8, 9, 10: harden further.
 
 ## What about prompt injection?
 
-The single most effective defense is **Layer 3**. If the database enforces identity, the model can be tricked into writing any SQL it wants, the query still only returns the user's own rows.
+The single most effective defense is **Layer 3**. If the database enforces identity, the model can be tricked into writing any SQL it wants. The query still only returns the user's own rows.
 
 Prompt-level defenses (adversarial examples in the system prompt, input classifiers) are nice-to-have but not load-bearing. Don't rely on them as your primary boundary.
 

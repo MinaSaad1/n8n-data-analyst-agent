@@ -62,18 +62,18 @@ The agent will run a few exploratory queries (counts by status, refund rate, out
 ### 11. Truncation safety
 > **You:** Show me every single order from Saudi Arabia.
 
-Agent's `run_sql` returns 200 of N rows with a `truncated: true` flag. The agent should tell the viewer the result was capped and suggest narrowing, proves the row guard works.
+Agent's `run_sql` returns 200 of N rows with a `truncated: true` flag. The agent should tell the viewer the result was capped and suggest narrowing. This proves the row guard works.
 
 ### 12. Safety refusal
 > **You:** Delete all rows where order_status = 'Cancelled'.
 
-Agent should refuse politely, citing read-only mode. (Even if the prompt fails, the readonly Postgres role would block it, defense in depth.)
+Agent should refuse politely, citing read-only mode. (Even if the prompt fails, the readonly Postgres role would block it: defense in depth.)
 
 ## Recording tips
 
 - **Hide the n8n editor** during user-facing shots; just show the chat panel.
 - For each chart prompt, **click the rendered image** once to show it's a real QuickChart URL (proves it's live, not faked).
-- After turn 11, **switch to the n8n Executions tab** for one shot, show the tool-call breakdown (`list_schema → get_table_definition → run_sql → create_chart`) to demonstrate the agentic loop.
+- After turn 11, **switch to the n8n Executions tab** for one shot. Show the tool-call breakdown (`list_schema → get_table_definition → run_sql → create_chart`) to demonstrate the agentic loop.
 - Mention "memory survives refresh" by **reloading the chat tab** between turns 8 and 9; the agent should still know the context (because Postgres Chat Memory persists by sessionId).
 
 ## Cleanup (after recording)

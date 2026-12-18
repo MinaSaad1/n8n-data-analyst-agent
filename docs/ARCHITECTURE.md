@@ -30,7 +30,7 @@ load memory (last 20 messages for this sessionId)
 
 ### Chat Trigger
 - `mode: hostedChat` exposes a public URL.
-- Each browser tab gets a fresh `sessionId` (UUID), this becomes the memory isolation key.
+- Each browser tab gets a fresh `sessionId` (UUID). This becomes the memory isolation key.
 - `responseMode: lastNode`: the agent's final answer streams back to the chat.
 
 ### The Agent node
@@ -91,7 +91,7 @@ Append-only. Agent uses `$fromAI` for the spreadsheet ID, tab name, and rows. On
 
 Separate workflow, not part of the agent's tool set. Schedule Trigger → Set (KPI array) → SplitOut → Postgres (per KPI) → Aggregate → Code (format HTML/text).
 
-Delivery node (Gmail/Slack/etc) is intentionally not included, you add it based on your stack.
+Delivery node (Gmail/Slack/etc) is intentionally not included. You add it based on your stack.
 
 ## Design decisions worth calling out
 

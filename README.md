@@ -8,7 +8,7 @@ Built as a Tools Agent using LangChain, OpenRouter (Claude Sonnet 4.6 by default
 
 ![n8n](https://img.shields.io/badge/n8n-template-EA4B71?logo=n8n) ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase) ![LangChain](https://img.shields.io/badge/LangChain-Tools%20Agent-121212) ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)**, see the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows.
+> Part of the **[n8n-ai-agents catalog](https://github.com/MinaSaad1/n8n-ai-agents)**. See the catalog for shared [architecture principles](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/architecture-principles.md), [security framework](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/security-framework.md), and [output conventions](https://github.com/MinaSaad1/n8n-ai-agents/blob/main/docs/output-conventions.md) every template in the collection follows.
 
 ---
 
@@ -175,7 +175,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) for a layered hardening guide covering:
 
 ## License
 
-MIT: see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 ## Credits
 
