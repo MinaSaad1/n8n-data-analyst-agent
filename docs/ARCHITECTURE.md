@@ -30,12 +30,12 @@ load memory (last 20 messages for this sessionId)
 
 ### Chat Trigger
 - `mode: hostedChat` exposes a public URL.
-- Each browser tab gets a fresh `sessionId` (UUID) — this becomes the memory isolation key.
-- `responseMode: lastNode` — the agent's final answer streams back to the chat.
+- Each browser tab gets a fresh `sessionId` (UUID), this becomes the memory isolation key.
+- `responseMode: lastNode`: the agent's final answer streams back to the chat.
 
 ### The Agent node
-- `agent: toolsAgent` (not conversationalAgent — that one can't use tools cleanly).
-- `maxIterations: 12` — hard upper bound to prevent runaway loops.
+- `agent: toolsAgent` (not conversationalAgent: that one can't use tools cleanly).
+- `maxIterations: 12`: hard upper bound to prevent runaway loops.
 - The entire behavior contract lives in the `systemMessage` option: tool-call order, SQL safety rules, mandatory charts, strict output formatting.
 
 ### LLM (OpenRouter Chat Model)
@@ -45,7 +45,7 @@ load memory (last 20 messages for this sessionId)
 
 ### Memory (Postgres Chat Memory)
 - Persists every message to `public.n8n_chat_histories` keyed by `sessionId`.
-- `contextWindowLength: 20` — loads the last 20 messages (user + assistant + tool calls + tool results all count).
+- `contextWindowLength: 20`: loads the last 20 messages (user + assistant + tool calls + tool results all count).
 - Survives browser refreshes (same sessionId → same history).
 - See [SECURITY.md](SECURITY.md) for multi-tenant isolation concerns.
 
@@ -73,14 +73,14 @@ Why primitives (`chart_type`, `labels`, `series`) instead of a full Chart.js con
 Flow: `trigger → Code (assemble Chart.js spec) → HTTP POST quickchart.io/chart/create → Set (extract URL)`.
 
 ### 5. `search_schema_docs` (Tool Workflow → `[Sub] Search Schema Docs`)
-Trigram fuzzy search over `public.schema_docs` — a table you populate with human-written descriptions of business concepts. Example: a row mapping `"revenue"` → `demo_orders.total_amount`.
+Trigram fuzzy search over `public.schema_docs`: a table you populate with human-written descriptions of business concepts. Example: a row mapping `"revenue"` → `demo_orders.total_amount`.
 
 Uses `pg_trgm` similarity() for ranking. Returns up to 10 matches. When the docs table is empty, returns zero rows and the agent falls back to `list_schema`.
 
 Future upgrade path: swap the SQL for pgvector + embeddings when your schema > ~50 tables.
 
 ### 6. `think` (Code tool)
-Scratchpad — just returns the agent's thought back as a string so it appears in the trace. Used per the system prompt: before complex queries, and after any tool error (to plan a retry).
+Scratchpad: just returns the agent's thought back as a string so it appears in the trace. Used per the system prompt: before complex queries, and after any tool error (to plan a retry).
 
 Doesn't do any real work. It's a prompt-engineering device: forcing the model to verbalize reasoning improves tool-call accuracy measurably.
 
@@ -91,7 +91,7 @@ Append-only. Agent uses `$fromAI` for the spreadsheet ID, tab name, and rows. On
 
 Separate workflow, not part of the agent's tool set. Schedule Trigger → Set (KPI array) → SplitOut → Postgres (per KPI) → Aggregate → Code (format HTML/text).
 
-Delivery node (Gmail/Slack/etc) is intentionally not included — you add it based on your stack.
+Delivery node (Gmail/Slack/etc) is intentionally not included, you add it based on your stack.
 
 ## Design decisions worth calling out
 
@@ -145,5 +145,5 @@ Token usage: 3k-8k tokens per turn depending on how much schema + prior context 
 
 ## See also
 
-- [SECURITY.md](SECURITY.md) — hardening for production/multi-tenant use
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — 12-prompt demo flow
+- [SECURITY.md](SECURITY.md): hardening for production/multi-tenant use
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): 12-prompt demo flow

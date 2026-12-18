@@ -6,11 +6,11 @@ Images referenced by the main `README.md` and docs.
 
 | File | Source | Purpose |
 |---|---|---|
-| `canvas-main.png` | n8n editor — main agent workflow, full canvas view | Hero image at top of README |
+| `canvas-main.png` | n8n editor: main agent workflow, full canvas view | Hero image at top of README |
 | `chat-example.png` | Chat panel mid-conversation with a rendered chart | Demo proof in README |
-| `canvas-sub-runsql.png` | n8n editor — `[Sub] Run SQL with Row Cap` | Referenced in ARCHITECTURE.md |
-| `canvas-sub-chart.png` | n8n editor — `[Sub] Generate Chart from Data` | Referenced in ARCHITECTURE.md |
-| `canvas-sub-docs.png` | n8n editor — `[Sub] Search Schema Docs` | Referenced in ARCHITECTURE.md |
+| `canvas-sub-runsql.png` | n8n editor: `[Sub] Run SQL with Row Cap` | Referenced in ARCHITECTURE.md |
+| `canvas-sub-chart.png` | n8n editor: `[Sub] Generate Chart from Data` | Referenced in ARCHITECTURE.md |
+| `canvas-sub-docs.png` | n8n editor: `[Sub] Search Schema Docs` | Referenced in ARCHITECTURE.md |
 
 ## Capture tips
 
